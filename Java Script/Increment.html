@@ -1,0 +1,19 @@
+<html>
+<head>
+    <title>Click</title>
+</head>
+<body>
+    <h1> Click funtionality</h1>
+    <button onclick="Adding()"> Increment</button>
+    <p id="num">0</p>
+    <script type="text/javascript">
+        function Adding(){
+        var n= document.getElementById("num");
+        var nm=parseInt(n.innerText);
+        var inc=nm+1;
+        // document.getElementById(num).innerText=inc;
+        n.innerText=inc;
+        }
+    </script>
+</body>
+</html>

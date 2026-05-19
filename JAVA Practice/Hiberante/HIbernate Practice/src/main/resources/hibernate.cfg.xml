@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "http://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+    <session-factory>
+        <property name="hibernate.connection.driver.class">com.mysql.cj.jdbc.Driver</property> <!--Register the driver -->
+        <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/hibernate</property> <!-- connection -->
+        <property name="hibernate.connection.username">root</property> <!--//user name -->
+        <property name="hibernate.connection.password">root</property> <!--// Password  -->
+        <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property> <!-- write ing queriels related to the sql language  -->
+        <property name="hibernate.show_sql">true</property> <!-- it shows the queries in console  -->
+        <property name="hibernate.formate_sql">true</property> <!-- it shows the queries Readable manner  -->
+        <property name="hibernate.hbm2ddl.auto">create</property> <!-- it tell how to handle database  -->
+
+        <property name="hibernate.jdbc.batch_size">20</property>
+        <!-- Tell Hibernate about your Student class -->
+        <mapping class="org.Hiberanate.Student"/>
+
+    </session-factory>
+</hibernate-configuration>

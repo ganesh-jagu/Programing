@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Storage Demo</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            padding: 20px;
+            display: flex;
+            gap: 40px;
+        }
+        .container {
+            border: 1px solid #ccc;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        label, input, button {
+            display: block;
+            margin-bottom: 10px;
+        }
+        button {
+            padding: 8px 12px;
+            cursor: pointer;
+        }
+        #localStorageResult, #sessionStorageResult {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Local Storage</h2>
+        <p>Data persists even after the browser is closed.</p>
+        <label for="localKey">Key:</label>
+        <input type="text" id="localKey" value="username">
+        <label for="localValue">Value:</label>
+        <input type="text" id="localValue" value="Ganesh">
+        <button id="saveLocal">Save Data</button>
+        <button id="getLocal">Get Data</button>
+        <button id="clearLocal">Clear All</button>
+        <p>Result: <span id="localStorageResult"></span></p>
+    </div>
+
+    <div class="container">
+        <h2>Session Storage</h2>
+        <p>Data is cleared when the tab is closed.</p>
+        <label for="sessionKey">Key:</label>
+        <input type="text" id="sessionKey" value="tempUser">
+        <label for="sessionValue">Value:</label>
+        <input type="text" id="sessionValue" value="Nani">
+        <button id="saveSession">Save Data</button>
+        <button id="getSession">Get Data</button>
+        <button id="clearSession">Clear All</button>
+        <p>Result: <span id="sessionStorageResult"></span></p>
+    </div>
+
+    <script>
+        // === Local Storage Logic ===
+        const localKeyInput = document.getElementById('localKey');
+        const localValueInput = document.getElementById('localValue');
+        const saveLocalBtn = document.getElementById('saveLocal');
+        const getLocalBtn = document.getElementById('getLocal');
+        const clearLocalBtn = document.getElementById('clearLocal');
+        const localStorageResult = document.getElementById('localStorageResult');
+
+        saveLocalBtn.addEventListener('click', () => {
+            localStorage.setItem(localKeyInput.value, localValueInput.value);
+            localStorageResult.textContent = 'Data saved!';
+        });
+
+        getLocalBtn.addEventListener('click', () => {
+            const data = localStorage.getItem(localKeyInput.value);
+            localStorageResult.textContent = data ? `Retrieved: ${data}` : 'No data found.';
+        });
+
+        clearLocalBtn.addEventListener('click', () => {
+            localStorage.clear();
+            localStorageResult.textContent = 'All local storage data cleared!';
+        });
+
+        // === Session Storage Logic ===
+        const sessionKeyInput = document.getElementById('sessionKey');
+        const sessionValueInput = document.getElementById('sessionValue');
+        const saveSessionBtn = document.getElementById('saveSession');
+        const getSessionBtn = document.getElementById('getSession');
+        const clearSessionBtn = document.getElementById('clearSession');
+        const sessionStorageResult = document.getElementById('sessionStorageResult');
+
+        saveSessionBtn.addEventListener('click', () => {
+            sessionStorage.setItem(sessionKeyInput.value, sessionValueInput.value);
+            sessionStorageResult.textContent = 'Data saved!';
+        });
+
+        getSessionBtn.addEventListener('click', () => {
+            const data = sessionStorage.getItem(sessionKeyInput.value);
+            sessionStorageResult.textContent = data ? `Retrieved: ${data}` : 'No data found.';
+        });
+
+        clearSessionBtn.addEventListener('click', () => {
+            sessionStorage.clear();
+            sessionStorageResult.textContent = 'All session storage data cleared!';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<html>
+    <head>
+        <title> Arrays</title>
+    </head>
+    <body>
+        <h1> Arrays</h1>
+        <h2> Movies</h2>
+        <!-- <button onclick="func()">my movie</button> -->
+        <p id="movie"> </p> 
+        <p id="count"> </p>
+        <h3 id="index"> </h3>
+        <p id="joins"> </p>
+        <p id="aa"> </p>
+        <p id="fio"> </p>
+        <script type="text/javascript">
+            let tollywood=["Pushpa","Julay","AVPL","Bunny"]
+            tollywood[4]="Arya"
+            // document.getElementById("movie").innerHTML=tollywood[2];
+            document.getElementById("movie").innerHTML=tollywood;
+            document.getElementById("movie").innerHTML=tollywood.length;
+            document.getElementById("joins").innerHTML=tollywood.join("#");
+            document.getElementById("index").innerHTML=tollywood.indexOf("AVPL");
+            tollywood.pop();
+             document.getElementById("aa").innerHTML=tollywood;
+            document.getElementById("fio").innerHTML=tollywood.findIndex("pushpa");
+
+            // function func()
+            // {
+            //     tollywood.push("Resugurram"); 
+            //     document.getElementById("movie").innerHTML=tollywood;
+            // }
+        </script>
+    </body>
+</html>
